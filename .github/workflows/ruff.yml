@@ -1,0 +1,26 @@
+name: Ruff
+
+on:
+  push:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Ruff
+        run: pip install ruff==0.17.6
+
+      - name: Run Ruff
+        run: ruff check git/src/
+
+      - name: Check formatting
+        run: ruff format --check git/src/
